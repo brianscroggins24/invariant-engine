@@ -13,7 +13,7 @@ Build an automated prediction-market system whose primary objective is relations
 7. Simulate execution.
 8. Eventually trade only through deterministic risk controls.
 
-The eventual system must support both intra-venue and cross-venue relationships involving Polymarket and Kalshi. Analytics, replay, provenance, and monitoring are supporting capabilities for that trustworthy path. The accepted Milestone 3 and Milestone 4 deliveries are fully local, historical, read-only, fixture-driven, deterministic, network-free, diagnostic, and non-actionable. Milestones 1–6 are accepted and closed. Capture v2 was independently accepted, its required engine-based US operational trial succeeded, and its documentation closure is recorded at `40edb4eae7538a6a4ea0f964d5312cf37650624d`. Its implementation and operational authority are deactivated. Both Milestone 6 slices were independently accepted, and their implementation allowances are retired. The Milestone 7 offline risk gateway is independently accepted. Its implementation allowance is retired and verified documentation closure is pending. Milestones 8 and 9 remain inactive. No implementation milestone, extension or operational trial is active.
+The eventual system must support both intra-venue and cross-venue relationships involving Polymarket and Kalshi. Analytics, replay, provenance, and monitoring are supporting capabilities for that trustworthy path. The accepted Milestone 3 and Milestone 4 deliveries are fully local, historical, read-only, fixture-driven, deterministic, network-free, diagnostic, and non-actionable. Milestones 1–7 and Capture v2 are accepted and closed at their recorded scopes. Capture v2's required engine-based US trial succeeded. Its closure is recorded at `40edb4eae7538a6a4ea0f964d5312cf37650624d` and its operational authority is retired. The only current Milestone 8 authority is governance drafting for independent review. Real capital authorized is $0. Milestone 9 remains inactive.
 
 ## Central system thesis
 
@@ -2375,7 +2375,7 @@ changed. The local committed content has these identities.
 Milestone 6 remains closed at the agreed offline, synthetic scope. Empirical
 venue calibration stays deferred. Neither slice grants continuing authority.
 
-### Milestone 7 — Deterministic offline risk gateway — accepted, documentation closure pending
+### Milestone 7 — Deterministic offline risk gateway — accepted and closed
 
 #### Historical activation and reviewed basis
 
@@ -2525,7 +2525,7 @@ state, venue adapters, current fee lookup, credentials, execution,
 reconciliation, capital allocation or deployment are in scope. A future
 executable gateway requires separate governance to authenticate policy and
 state, bind decisions to orders, and handle exposure changes between the
-check and submission. Milestones 8 and 9 remain inactive.
+check and submission. These exclusions are permanent for the offline gateway.
 
 #### Independent implementation acceptance and committed identities
 
@@ -2538,8 +2538,8 @@ original defect and passed on the fix.
 The reviewer recorded 836 passing tests and 175 passing independent risk
 evaluations under each of `PYTHONHASHSEED=1`, `2`, and `random`. The
 reviewer's network audit recorded zero attempts across 33 audited processes.
-These are implementation review results. This closure draft uses only
-document and Git identity checks.
+These are historical implementation review results. The documentation
+closure used only document and Git identity checks.
 
 | Accepted implementation material | Identity |
 |---|---|
@@ -2554,27 +2554,299 @@ repository-relative path, the manifest records the lowercase content SHA-256,
 two spaces, the pathname and a newline. The changed paths, parent, tree and
 both manifests match the local implementation commit.
 
-#### Documentation closure gate
+#### Verified Milestone 7 documentation closure
 
-1. Independently review the exact unstaged `AGENTS.md` and `PLAN.md` and
-   their full binary diff against `7860326f479d8e78583212ad4e449b989948d9a4`.
-   Verify the two changed paths and `git diff --check`. Bind acceptance to
-   the SHA-256 of each document and of the raw two-path `git diff --binary`
-   against the implementation commit. Leave the draft unstaged and
-   uncommitted for this review.
-2. After independent acceptance, the user commits and pushes only the two
-   accepted documents. Verify the closure commit, its expected parent
-   `7860326f479d8e78583212ad4e449b989948d9a4`, its tree and the two changed
-   paths, the committed document and parent-to-commit diff hashes against
-   the accepted identities, and local `HEAD`, local `origin/main`, worktree
-   and index alignment. Local ref comparison does not query the remote.
-3. Verified documentation closure completes Milestone 7 at its accepted
-   offline scope. The closure grants no new implementation or operational
-   authority. Milestones 8 and 9 remain inactive.
+The historical gate required independent review of the exact unstaged
+`AGENTS.md` and `PLAN.md`, the two changed paths, a clean `git diff --check`,
+and the full binary diff against the accepted implementation. The gate
+bound review to the SHA-256 of each document and the raw two-path diff.
+After acceptance, the user was to commit and push only those documents.
+The final step was local verification of the commit, parent, tree, changed
+paths, document and diff identities, local refs, worktree and index.
 
-### Milestone 8 — Restricted venue-local execution — inactive
+Local verification of closure commit `66467214abd74bfb0bd73ff8da35845119e84060`
+completed the gate at Milestone 7's accepted offline scope. Its parent is
+`7860326f479d8e78583212ad4e449b989948d9a4` and its tree is
+`960e73ef5195c0aa5fe44a17407642ff0a1f63e1`. Only the two documents changed.
+At verification, `HEAD` on `main` and the local `origin/main` ref pointed to
+the closure commit, and the index and clean worktree matched it. The
+following identities are from the local commit.
 
-Enable one venue and one validated strategy class with tightly limited capital through the risk gateway.
+| Closure material | SHA-256 |
+|---|---|
+| `AGENTS.md` | `f5af5bc2d5d28ec3ad06ebbca7a82e7a5899568da411d3f870267ef0140bf563` |
+| `PLAN.md` | `4e048f5285678d6173ad8e36a182ff84e32893d1b5cda49dc918c4a0611c266c` |
+| Raw parent-to-closure two-document binary diff | `db2efc16f7d00fecbfdaf2258c5681bd39e432cf3814837eaadfd26fc488b682` |
+
+### Milestone 8 — Restricted venue-local execution — approved for governance drafting
+
+Independent review covers this proposed execution contract. The approved
+strategy class is a buy of equal quantities of two separately quoted outcomes
+in **distinct Polymarket US retail markets**. A certified pair pays exactly
+$1 per matched unit across all admitted settlement states. No qualifying
+market pair has been selected. **Real capital authorized is $0.** The earlier
+$100 example sets no spending limit. Implementation requires separate explicit
+authorization. The user must separately authorize any operational trial and
+any future live capital limit. Historical profit reproduction, cross-venue
+trading and strategy discovery are outside this draft.
+
+#### Pair admission and reviewed evidence
+
+The planner consulted `wiki/platforms/polymarket-us.md` (`PLATFORM-0003`),
+`wiki/concepts/prediction-market-mechanics.md` (`CONCEPT-0002`) and
+`wiki/strategies/arbitrage-and-execution-risk.md` (`STRATEGY-0001`). The
+following evidence and its limits were supplied to the engine planner.
+
+| Reviewed sources and claims | Consequence for this contract |
+|---|---|
+| SRC-0046–0049 / CLM-0200–0207 | The public US book and authenticated trading have distinct access requirements. A capture establishes neither account permission nor a trusted execution input. A retail demo environment is unverified. |
+| SRC-0050–0052 / CLM-0208–0216 | Each US market has one YES instrument, separate bids and offers, and per-order fill policies. Execution events can have different meanings. Each order can fill independently. The international two-token example supplies no US order mapping. |
+| SRC-0053–0054 / CLM-0217–0220 | Cumulative fills, remaining quantity and pending cancellation describe different facts. The documented cancellation success body supplies no canceled quantity. |
+| SRC-0055–0056 / CLM-0221–0226 | Fees have effective dates and rounding rules. Quantity increments depend on the market. The October 14, 2026 captures leave current fees, this account's tier and each selected market's increment unverified. |
+
+Admission requires dated retail venue evidence identifying both markets and
+instruments, each outcome proposition, currency and unit payout. Map each
+proposed buy to its native order side, book side, price units and acquired
+settlement claim. Bind the market identifiers, mapping, rule versions,
+effective times, resolution sources and deadlines to the certificate. Supply
+the rule for postponement, cancellation, void, refund, dispute and amendment
+for each leg, including what happens when only one market is affected.
+
+Explicit semantic review must establish that the joint settlement states are
+complete. For every feasible state, list both per-unit payouts and show that
+the ordered pair is either ($1, $0) or ($0, $1). An unaccounted state or
+possible refund that breaks that proof blocks admission. Only the existing
+deterministic validator may issue the relationship certificate. A conflict,
+material amendment, superseded version or inability to verify that the bound
+rules and mapping still apply suspends use of the certificate and invalidates
+unused order authority. Preserve the old version with any existing fills and
+holds. Resumption requires reviewed current rules and a valid certificate
+bound to them.
+
+#### Independent decision before dispatch
+
+The following are proposed engineering choices for review. They describe
+observable obligations for a future implementation. They establish no venue
+guarantee.
+
+1. Record an immutable attempt with its ID, account and venue, strategy and
+   certificate versions, both native market and instrument IDs, acquired
+   outcomes, buy sides, equal positive quantities, USD limit prices, fill
+   policies and time in force. Establish that both markets admit the orders,
+   the prices are valid and the quantities meet both effective increments.
+   Use traceable, independently trusted offers at sufficient depth within
+   each limit. Check quote age and cross-market observation skew against
+   explicit policy at decision and dispatch. Missing, stale, future-dated
+   or inconsistent evidence blocks.
+2. Use exact `Decimal` arithmetic. For full matched quantity, subtract the
+   maximum purchase cost at both limits from the certified payout. Deduct
+   an upper bound on every applicable cost and require a positive net edge
+   meeting the independent policy floor. Bind dated fee evidence to the
+   account's tier, markets, side or role, currency, fee basis, grouping and
+   rounding, allowing for partial fills. Unknown required costs block.
+3. An independent deterministic decision must verify the provenance, scope,
+   version and freshness of policy and account state. Require explicit
+   strategy enablement, trading permission, a clear kill switch, valid size
+   and capital limits, and sufficient spendable cash. Include positions,
+   open orders, unresolved submissions, prior reservations and charges.
+   Measure existing and reserved exposure plus the worst incremental loss
+   if either leg fails or fills only partly, across certified states and all
+   still-possible fills. Check both affordability and the exposure cap.
+   The proposer cannot supply trusted limits, cash, observations or waivers.
+   The Milestone 7 offline `PASS` alone cannot release an order.
+4. Make the risk decision and the reservation conditional on the same current
+   account state. In one durable, serialized account update, check available
+   cash and exposure headroom, reserve the worst permitted spend including
+   fees and the necessary exposure headroom, and issue a bounded authorization
+   for the exact attempt and terms above. Record the decision time, expiration,
+   evidence versions and reservation ID. Concurrent attempts must observe the
+   winning reservation or lose the update and recompute. Count each venue
+   hold, local reservation and posted debit once. If concurrent account use
+   cannot be accounted for, block dispatch.
+5. Before each send, independently recheck the exact terms, remaining
+   reservation, state versions, affordability, exposure, expiry and kill
+   switch. Serialize the final version check and single-use permission consumption
+   with competing decisions and revocations. Any material price or exposure change, changed policy, stale
+   evidence, revoked certificate or changed kill-switch state invalidates
+   unused authority. Require a fresh decision on the exact remaining terms
+   and existing commitments. Invalidation never erases an outstanding order,
+   a confirmed fill or a liability. Replaying an authorization cannot send
+   the same leg twice.
+
+#### Sending the legs and recovering an interrupted attempt
+
+**Proposed sequence.** Send A only after both legs pass preflight and the
+reservation is durable. Consume the single-use permission for A and durably
+record its exact outbound intent before the external send. Permit B only
+after a uniquely identified, confirmed full A fill. Apply that fill and its
+charges or fee bound, then obtain a fresh independent release for the original
+B terms using actual A costs, current offers, residual exposure and the
+existing reservation. Consume and record B's intent under the same rule.
+A partial, rejected or unknown A stops B under this sequence. Record any
+acquired position and reconcile the remainder. Repricing, resizing, topping
+up or hedging requires a new decision and falls outside this sequence.
+
+A crash can occur on either side of dispatch. Persist attempt, authorization,
+reservation, per-leg intent and correlation identifiers, acknowledgment,
+fill evidence and reconciliation progress. On restart, recover the holds
+and exposures before admitting competing work. Treat any intent whose send
+outcome cannot be proved as possibly sent. In particular, if A fills and B
+is submitted but its acknowledgment times out, retain A's fill and exposure,
+mark B **unknown**, and hold the cash and exposure capacity for every still
+possible B fill and charge. Recovery permits reconciliation only for B.
+Elapsed time, a missing venue ID or absence from an open-orders list cannot
+prove nonreceipt.
+
+Without a venue order ID, resolution would require authenticated evidence
+that uniquely links the persisted submission to this account's order or
+fills. One possible basis is a venue-enforced unique client order ID with
+documented scope, retention and lookup covering terminal as well as open
+orders. Proving nonacceptance requires a definitive rejection or a complete,
+authoritative negative result with documented finality for that submission.
+Matching price, quantity and time is ambiguous. The supplied evidence
+establishes neither a reliable lookup of this kind nor a duplicate-prevention
+guarantee. Keep B unresolved and the hold in force while that gap applies.
+Consider another submission only after reconciliation proves the prior order
+can no longer fill and accounts for every prior fill, and a new independent
+decision permits the exact remaining quantity.
+
+Use authenticated, order-linked evidence through a stated cutoff. Deduplicate
+fills, handle corrections and late events, and reconcile fill quantities,
+prices and charges with cumulative fills, remaining quantity and terminal
+order status. A cancellation request leaves the remainder eligible to fill.
+An empty success response adds no evidence of canceled quantity. Close a
+remainder only on confirmed terminal evidence accounting for it and all
+intervening fills. Conflicting totals or gaps keep the disputed quantity,
+exposure and funds outstanding. Release only the amount proven unnecessary
+after accounting for all possible obligations and verified available cash.
+
+#### Attempt report and worked offline acceptance cases
+
+Produce a report for every attempt, including a block before dispatch, and
+retain its revisions through reconciliation. Identify the attempt, cutoff,
+policy, certificate, evidence, decision and reservation. Show both proposed
+and approved order terms, each intent, actual send or possible send, and
+acknowledgment or uncertainty. Per leg, give confirmed fills at their prices,
+gross cost and quantities filled, still open, confirmed canceled, rejected,
+unresolved or never sent. Account for the requested quantity once. Report
+fee estimates or upper bounds separately from confirmed charges, matched
+units, residual holdings and worst outstanding exposure. Show posted spend,
+cash and exposure capacity held or released, the reason, and the evidence
+needed for the next action. A matched payout remains conditional on
+settlement until cash finality is established.
+
+All values below are **offline fixture assumptions**. Each case starts with
+$4.60 spendable, no positions or other holds, a clear kill switch, and
+current policy and account evidence. One fixture certificate covers two
+synthetic US retail markets F-A and F-B. Each buy acquires its market's YES
+claim from the offers. The approved terms when risk passes are five units
+each, A at a $0.42 limit and B at a $0.48 limit, in whole units, using
+fixture good-until-canceled limit orders allowing partial fills.
+Both offers have five units, are simultaneous and one second old under a
+two-second age limit. The cost bound is $0.05 in fees per leg across all
+fills, with no other costs. The matched payout is $5.00, maximum gross cost
+$4.50, conservative net edge $0.40 and policy floor $0.40. Per-leg size
+caps are five units. The failed-leg exposure cap and initial headroom are
+$2.45, sufficient for the larger standalone leg cost including fees. Charges
+and cash availability in each example require separate fixture evidence.
+
+**1. Both legs fill.** Approve the fixture terms and reserve $4.60.
+
+- **Dispatch and fills.** Send A. Its terminal fill of 5 at $0.42, its final
+  $0.02 fee and a fresh independent check on the reserved terms permit B.
+  Send B. It fills 5 at $0.48 with a final $0.03 fee. Both orders have 0
+  open, canceled or unresolved units.
+- **Costs and exposure.** The $0.10 fee bound resolves to $0.05 charged.
+  Gross spend is $4.50 and posted spend is $4.55. Five pairs remain held
+  to settlement, with $0 unmatched exposure and conditional net edge of $0.45.
+- **Next action.** Order-linked fills and terminal totals prove both
+  holdings. Final fee debits and reconciled account cash permit release of
+  the unused $0.05 and the $2.45 failed-leg headroom. Order holds are $0.
+  Only the verified $0.05 is available for reuse before settlement.
+
+**2. B's acknowledgment times out.** Approve the same terms and reserve
+$4.60. Send A, confirm its terminal fill of 5 at $0.42 and final $0.02 fee.
+After a fresh independent check, submit B. Its acknowledgment never arrives.
+
+- **At cutoff.** A has 0 open, canceled or unresolved units. B has no venue
+  ID, 0 confirmed fills and 5 unresolved units. Its open and canceled
+  quantities are unknown. A's gross cost is $2.10 and $2.12 has posted. B's
+  fee is bounded by $0.05 with no charge confirmed. Reconciled cash evidence
+  frees A's unused $0.03. Hold $2.45 cash against B and retain the $2.45
+  exposure allocation inclusive of A's position risk. Five confirmed A
+  units have no confirmed match. Loss can reach $2.12 if B never fills and
+  A pays zero.
+- **After restart.** The recovered report must show the same A fill, unknown
+  B, exposure and hold. Reconcile against the persisted B intent. Until
+  unique, authoritative evidence resolves it, B stays unresolved and its
+  hold stays in force. A second B submission is blocked.
+
+**3. B partially fills while cancellation is pending.** Continue case 2
+using synthetic evidence that supplies the missing unique order link.
+The approved terms and the two original sends stay in the report.
+
+- **While pending.** A cancel request receives an empty success response.
+  A later order-linked fill confirms 2 B at $0.48 with $0.01 charged.
+  The latest order record shows 2 cumulative fills and 3 open. Preserve
+  A's fill of 5 and B's fill of 2. Gross spend is $3.06 and posted spend is
+  $3.09. Hold $1.48 for B's remainder, comprising $1.44 limit cost and
+  $0.04 remaining fee bound. Keep exposure capacity for the 3 unmatched A
+  units and possible additional B fills. The cancel response frees $0.
+- **Upon reconciliation.** Require terminal evidence accounting for 2
+  fills, 3 canceled and 0 open, complete fill history, final charges and
+  reconciled cash. Only then release $1.48. Unresolved units and order holds
+  are now zero. Total unused cash released is $1.51. Two pairs and 3 unmatched
+  A units remain. The minimum certified payout is $2, leaving $1.09 at risk.
+  Retain that position exposure and release $1.36 of the initial headroom.
+
+**4. Two attempts compete for $4.60.** X and Y propose the same fixture
+terms against the same account snapshot. Give this case $4.90 in exposure
+headroom so cash alone decides the contest.
+
+- **Winner X.** Approve both legs and reserve $4.60 cash and $2.45 exposure
+  headroom atomically. At this cutoff both legs are unsent. Release $0.
+- **Blocked Y.** The winning reservation leaves $0 spendable. Approve
+  neither leg, send neither leg and hold or release $0. Each report shows
+  the proposed five units per leg never sent, the same fee estimates, and
+  zero fills, gross spend, charges, open, canceled and unresolved quantities.
+  Neither attempt has acquired a position.
+- **Next action.** Only X can seek dispatch of A against its hold. If X
+  expires before dispatch, durable proof of both unsent legs and reconciled
+  account state permits release of its full reservation. Y needs a fresh
+  decision on the restored balance. If any X intent could have been sent,
+  hold the corresponding capacity and reconcile it first.
+
+#### Decisions returned to the planner
+
+- **Pair and rules.** Which two retail market and instrument IDs, dated
+  native buy mappings and reviewed joint payoff table meet the admission
+  proof? Which rule versions, amendment notices and effective times
+  establish continuing validity or require recertification?
+- **Order economics.** Which dated retail evidence establishes tradability,
+  limit and fill-policy semantics, depth and timestamps, price and quantity
+  increments, this account's effective fees, partial-fill rounding and final
+  charge records? What quote age, skew and edge thresholds will policy own?
+- **Policy and account.** Who may issue or revoke the versioned policy and
+  kill switch? Which authenticated account, permission, cash, open-order
+  and position records establish current state and its freshness at dispatch?
+  Which other account writers can spend the same cash or change exposure?
+- **Reservations.** Which authority serializes cash and exposure holds across
+  attempts and restarts, and how do local holds reconcile to venue holds and
+  posted debits? What evidence makes each unused amount or settlement credit
+  spendable? Which loss bounds and limits will the independent policy apply?
+- **Missing acknowledgment.** Does US retail accept a unique client ID and
+  support authoritative lookup without a venue order ID? What are its
+  uniqueness scope, retention, visibility delay, negative-result finality
+  and duplicate-request guarantees?
+- **Complete reconciliation.** Which authenticated records supply stable
+  fill identities, corrections, pagination or gap recovery, terminal filled
+  and canceled totals, final fees and settlement credits? Which evidence
+  establishes completeness through the report cutoff after a disconnect?
+
+Return unresolved venue questions to the planner for scoped reviewed
+evidence. Independent review of this two-document draft may assess these
+behaviors and fixture outcomes. Implementation, account access, venue
+requests, orders, deployment and operational trials have no current grant.
 
 ### Milestone 9 — Cross-venue execution — inactive
 
@@ -3225,8 +3497,8 @@ fill probability and live sequencing remain deferred.
 The Milestone 7 standalone offline risk gateway is independently accepted at
 `7860326f479d8e78583212ad4e449b989948d9a4`. Its delivered contract is a
 permanent regression boundary, and its implementation allowance is retired.
-The two-document closure draft awaits independent review. Verified
-documentation closure completes Milestone 7 at its offline scope, without
-granting trading permission or operational authority. Milestones 8 and 9
-remain inactive. No implementation milestone, extension or operational trial
-is active.
+Local verification of `66467214abd74bfb0bd73ff8da35845119e84060` completed
+Milestone 7 at its offline scope. The user approved Milestone 8 governance
+drafting for independent review. Implementation and any operational trial
+each require separate explicit authorization. Real capital authorized is $0.
+Milestone 9 remains inactive.
