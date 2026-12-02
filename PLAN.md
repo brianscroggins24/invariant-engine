@@ -2580,37 +2580,48 @@ following identities are from the local commit.
 
 ### Milestone 8 — Restricted venue-local execution — approved for governance drafting
 
-Independent review covers this proposed execution contract. The approved
-strategy class is a buy of equal quantities of two separately quoted outcomes
-in **distinct Polymarket US retail markets**. A certified pair pays exactly
-$1 per matched unit across all admitted settlement states. No qualifying
-market pair has been selected. **Real capital authorized is $0.** The earlier
-$100 example sets no spending limit. Implementation requires separate explicit
-authorization. The user must separately authorize any operational trial and
-any future live capital limit. Historical profit reproduction, cross-venue
-trading and strategy discovery are outside this draft.
+The user approved expanding this governance draft to include Kalshi alongside
+Polymarket US retail. One proposed contract applies independently on either
+venue. Buy equal quantities of two separately quoted outcomes in distinct
+binary markets on the same venue, in the same environment and through the
+same account. A reviewed certificate must establish that exactly one selected
+outcome pays $1 and the other pays $0 per matched unit in every admitted
+settlement state. No real pair has been selected on either venue. Kalshi demo
+and production are separate environments. **Real capital authorized is $0.**
+The earlier $100 example sets no spending limit. Implementation, account
+access, operational trials and live capital limits each require applicable
+explicit authorization. Historical profit reproduction, cross-venue trading
+and strategy discovery are outside this draft.
 
 #### Pair admission and reviewed evidence
 
-The planner consulted `wiki/platforms/polymarket-us.md` (`PLATFORM-0003`),
+The planner consulted `wiki/platforms/kalshi.md` (`PLATFORM-0002`),
+`wiki/platforms/polymarket-us.md` (`PLATFORM-0003`),
 `wiki/concepts/prediction-market-mechanics.md` (`CONCEPT-0002`) and
-`wiki/strategies/arbitrage-and-execution-risk.md` (`STRATEGY-0001`). The
-following evidence and its limits were supplied to the engine planner.
+`wiki/strategies/arbitrage-and-execution-risk.md` (`STRATEGY-0001`). Use
+the supplied findings without accessing the research repository. These
+findings do not change the accepted capture contracts.
 
-| Reviewed sources and claims | Consequence for this contract |
-|---|---|
-| SRC-0046–0049 / CLM-0200–0207 | The public US book and authenticated trading have distinct access requirements. A capture establishes neither account permission nor a trusted execution input. A retail demo environment is unverified. |
-| SRC-0050–0052 / CLM-0208–0216 | Each US market has one YES instrument, separate bids and offers, and per-order fill policies. Execution events can have different meanings. Each order can fill independently. The international two-token example supplies no US order mapping. |
-| SRC-0053–0054 / CLM-0217–0220 | Cumulative fills, remaining quantity and pending cancellation describe different facts. The documented cancellation success body supplies no canceled quantity. |
-| SRC-0055–0056 / CLM-0221–0226 | Fees have effective dates and rounding rules. Quantity increments depend on the market. The October 14, 2026 captures leave current fees, this account's tier and each selected market's increment unverified. |
+| Venue | Reviewed sources and claims | Consequence for this contract |
+|---|---|---|
+| Polymarket US | SRC-0046–0049 / CLM-0200–0207 | The public US book and authenticated trading have distinct access requirements. A capture establishes neither account permission nor a trusted execution input. A retail demo environment is unverified. |
+| Polymarket US | SRC-0050–0052 / CLM-0208–0216 | Each US market has one YES instrument, separate bids and offers, and per-order fill policies. Execution events can have different meanings. Each order can fill independently. The international two-token example supplies no US order mapping. |
+| Polymarket US | SRC-0053–0054 / CLM-0217–0220 | Cumulative fills, remaining quantity and pending cancellation describe different facts. The documented cancellation success body supplies no canceled quantity. |
+| Polymarket US | SRC-0055–0056 / CLM-0221–0226 | Fees have effective dates and rounding rules. Quantity increments depend on the market. The October 14, 2026 captures leave current fees, this account's tier and each selected market's increment unverified. |
+| Kalshi | SRC-0021, SRC-0023, SRC-0041, SRC-0031–0032 / CLM-0085, 0089–0091, 0184, 0110–0111, 0113–0114 | Verify each ticker, binary type, selected outcome, native order side, price convention, depth, quantity increment and settlement rules. The documented book publishes YES and NO bids. For a buy, derive the selected outcome's ask as $1 minus the opposite bid price at the same quantity. Preserve the native ticker, side, price, quantity and source as provenance for the derived ask. Market determination, finalization and verified spendable cash are separate facts. |
+| Kalshi | SRC-0057, SRC-0059 / CLM-0094–0095, 0228–0230, 0233–0234 | The October 14 V2 placement capture describes immediate `fill_count` and `remaining_count`. For IOC, `remaining_count` is reported after unfilled contracts are canceled. `average_fee_paid` is a per-contract average, not a total or final fee debit. Cancellation `reduced_by` reports quantity canceled at processing, not a fill. Neither response establishes complete fill history. `client_order_id` alone cannot resolve a timeout or establish safe resubmission. |
+| Kalshi | SRC-0028–0029, SRC-0058, SRC-0041–0042, SRC-0045 / CLM-0104–0107, 0231–0232, 0180, 0188, 0190–0191, 0198–0199 | Require the effective fee schedule and applicable series or event overrides. Model per-order rounding and member balance precision explicitly. Demo and production credentials are distinct. The reviewed order-book specification and tutorial conflict on authentication. Signing from the outset is the existing local capture policy, not a resolution of the conflict or proof of actual trading permission. |
 
-Admission requires dated retail venue evidence identifying both markets and
-instruments, each outcome proposition, currency and unit payout. Map each
-proposed buy to its native order side, book side, price units and acquired
-settlement claim. Bind the market identifiers, mapping, rule versions,
-effective times, resolution sources and deadlines to the certificate. Supply
-the rule for postponement, cancellation, void, refund, dispute and amendment
-for each leg, including what happens when only one market is affected.
+Admission requires dated native evidence identifying both markets and
+instruments or contracts, each outcome proposition, currency and unit payout.
+Use the retail interface for Polymarket US and the selected environment for
+Kalshi. Map each proposed buy to its native order side, book side, price units
+and acquired settlement claim. Bind the venue, environment, native market
+and outcome identifiers, mapping, rule versions, effective times, resolution
+sources and deadlines to the certificate. Supply the rule for postponement,
+cancellation, void, refund, dispute and amendment for each leg, including
+what happens when only one market is affected. Capture alone does not supply
+trusted execution inputs or establish permission on either venue.
 
 Explicit semantic review must establish that the joint settlement states are
 complete. For every feasible state, list both per-unit payouts and show that
@@ -2629,11 +2640,22 @@ The following are proposed engineering choices for review. They describe
 observable obligations for a future implementation. They establish no venue
 guarantee.
 
-1. Record an immutable attempt with its ID, account and venue, strategy and
-   certificate versions, both native market and instrument IDs, acquired
-   outcomes, buy sides, equal positive quantities, USD limit prices, fill
-   policies and time in force. Establish that both markets admit the orders,
-   the prices are valid and the quantities meet both effective increments.
+Bind the certificate, quotes and applicable fee evidence to the same venue
+and environment as the attempt. Bind account state, policy applicability,
+risk decision, reservation, order authority and reconciliation evidence to
+that venue, environment and account. Apply account-specific quote access or
+fee terms only in their evidenced account scope. Reject mixed venues,
+environments or accounts and mismatched evidence before reserving funds or
+sending an order. Funds, exposure headroom or permissions from elsewhere do
+not satisfy any check. This applies even when the same user controls both
+accounts or identifiers appear to match across environments.
+
+1. Record an immutable attempt with its ID, venue, environment and account,
+   strategy and certificate versions, both native market IDs and instrument
+   or contract references, acquired outcomes, buy sides, equal positive
+   quantities, USD limit prices, fill policies and time in force. Establish
+   that both markets admit the orders, the prices are valid and the
+   quantities meet both effective increments.
    Use traceable, independently trusted offers at sufficient depth within
    each limit. Check quote age and cross-market observation skew against
    explicit policy at decision and dispatch. Missing, stale, future-dated
@@ -2665,13 +2687,13 @@ guarantee.
    cannot be accounted for, block dispatch.
 5. Before each send, independently recheck the exact terms, remaining
    reservation, state versions, affordability, exposure, expiry and kill
-   switch. Serialize the final version check and single-use permission consumption
-   with competing decisions and revocations. Any material price or exposure change, changed policy, stale
-   evidence, revoked certificate or changed kill-switch state invalidates
-   unused authority. Require a fresh decision on the exact remaining terms
-   and existing commitments. Invalidation never erases an outstanding order,
-   a confirmed fill or a liability. Replaying an authorization cannot send
-   the same leg twice.
+   switch. Serialize the final version check and single-use permission
+   consumption with competing decisions and revocations. Any material price
+   or exposure change, changed policy, stale evidence, revoked certificate
+   or changed kill-switch state invalidates unused authority. Require a fresh
+   decision on the exact remaining terms and existing commitments. Invalidation
+   never erases an outstanding order, a confirmed fill or a liability.
+   Replaying an authorization cannot send the same leg twice.
 
 #### Sending the legs and recovering an interrupted attempt
 
@@ -2714,26 +2736,35 @@ Use authenticated, order-linked evidence through a stated cutoff. Deduplicate
 fills, handle corrections and late events, and reconcile fill quantities,
 prices and charges with cumulative fills, remaining quantity and terminal
 order status. A cancellation request leaves the remainder eligible to fill.
-An empty success response adds no evidence of canceled quantity. Close a
-remainder only on confirmed terminal evidence accounting for it and all
-intervening fills. Conflicting totals or gaps keep the disputed quantity,
-exposure and funds outstanding. Release only the amount proven unnecessary
-after accounting for all possible obligations and verified available cash.
+An empty Polymarket US success response adds no evidence of canceled
+quantity. For Kalshi, record `reduced_by` as canceled at processing, not as
+filled or as proof of the complete order history. Do not treat post-IOC
+`remaining_count` as the pre-cancellation remainder or `average_fee_paid`
+as a final account debit. Close a remainder only on confirmed terminal
+evidence accounting for it and all intervening fills. Conflicting totals or
+gaps keep the disputed quantity, exposure and funds outstanding. Release
+only the amount proven unnecessary after accounting for all possible
+obligations and verifying available cash in the same account and environment.
+Neither a market determination nor a finalization record substitutes for
+verification that a settlement credit is spendable.
 
 #### Attempt report and worked offline acceptance cases
 
 Produce a report for every attempt, including a block before dispatch, and
-retain its revisions through reconciliation. Identify the attempt, cutoff,
-policy, certificate, evidence, decision and reservation. Show both proposed
-and approved order terms, each intent, actual send or possible send, and
-acknowledgment or uncertainty. Per leg, give confirmed fills at their prices,
-gross cost and quantities filled, still open, confirmed canceled, rejected,
+retain its revisions through reconciliation. Identify the venue, environment,
+account, attempt, cutoff, policy, certificate, evidence, decision and
+reservation. Show both proposed and approved order terms, each intent,
+actual send or possible send, and acknowledgment or uncertainty. Per leg,
+give confirmed fills at their prices, gross cost and quantities filled,
+still open, confirmed canceled, rejected,
 unresolved or never sent. Account for the requested quantity once. Report
 fee estimates or upper bounds separately from confirmed charges, matched
 units, residual holdings and worst outstanding exposure. Show posted spend,
 cash and exposure capacity held or released, the reason, and the evidence
 needed for the next action. A matched payout remains conditional on
 settlement until cash finality is established.
+
+##### Polymarket US worked cases
 
 All values below are **offline fixture assumptions**. Each case starts with
 $4.60 spendable, no positions or other holds, a clear kill switch, and
@@ -2816,32 +2847,97 @@ headroom so cash alone decides the contest.
   decision on the restored balance. If any X intent could have been sent,
   hold the corresponding capacity and reconcile it first.
 
+##### Kalshi worked case and scope rejections
+
+All book, order, fill, fee and cash values here are offline fixture
+assumptions for one synthetic Kalshi production-scoped account. Two distinct
+binary market tickers K-A and K-B each show five contracts at a NO bid, at
+$0.58 and $0.52 respectively. Preserve the bids and derive YES asks of $0.42
+and $0.48, each for five contracts. Assume a reviewed fixture certificate
+covers the two YES claims and proves the exclusive $1 payout, and that the
+native buys and whole-contract increments are valid. At these limits, if
+both legs fill all five, the gross cost is $4.50 for five matched units and
+the conditional payout is $5.00. Assume a fee upper bound of $0.05 per order
+across all fills and no other costs. That gives $0.40 conservative net edge
+and a $4.60 cash reservation if the shared preflight passes. These numbers
+do not establish venue fees, market increments or fill behavior.
+
+- **Partial fill and cancellation.** Assume fixture limit orders can rest
+  and fill partially. A fully fills five at $0.42 with a final $0.02 charge.
+  A fresh independent check releases B on the original terms. B's placement
+  response reports `fill_count=1`, `remaining_count=4` and
+  `average_fee_paid=$0.01` per contract. The fixture supplies order-linked
+  evidence of that one fill at $0.48 and one more at $0.48 while cancellation
+  is pending. Cancellation reports `reduced_by=3`. Record those three as
+  canceled at processing, not filled. The response alone releases $0.
+- **After reconciliation.** Assume authenticated fixture evidence confirms
+  both B fills, no missing fills or corrections, three canceled, zero open,
+  and a final $0.02 B debit independently of the placement average. Gross
+  spend is $3.06 and posted spend is $3.10. There are two matched units and
+  three unmatched A units. The minimum certified payout is $2.00, leaving
+  $1.10 at risk. With no earlier release, verified spendable cash and no
+  further order obligations permit release of $1.50 from the original hold.
+  Retain the residual position exposure. Do not count the conditional payout
+  as spendable cash.
+- **Scope rejections.** Replace B with a Polymarket US leg, or supply Kalshi
+  demo evidence for the Kalshi production attempt. In either case block
+  before reservation or dispatch, with no order authority, no hold and no
+  send. Apparently identical terms, balances or permissions do not cure a
+  scope mismatch.
+
 #### Decisions returned to the planner
 
-- **Pair and rules.** Which two retail market and instrument IDs, dated
-  native buy mappings and reviewed joint payoff table meet the admission
-  proof? Which rule versions, amendment notices and effective times
-  establish continuing validity or require recertification?
-- **Order economics.** Which dated retail evidence establishes tradability,
-  limit and fill-policy semantics, depth and timestamps, price and quantity
-  increments, this account's effective fees, partial-fill rounding and final
-  charge records? What quote age, skew and edge thresholds will policy own?
-- **Policy and account.** Who may issue or revoke the versioned policy and
-  kill switch? Which authenticated account, permission, cash, open-order
-  and position records establish current state and its freshness at dispatch?
-  Which other account writers can spend the same cash or change exposure?
-- **Reservations.** Which authority serializes cash and exposure holds across
-  attempts and restarts, and how do local holds reconcile to venue holds and
-  posted debits? What evidence makes each unused amount or settlement credit
-  spendable? Which loss bounds and limits will the independent policy apply?
-- **Missing acknowledgment.** Does US retail accept a unique client ID and
-  support authoritative lookup without a venue order ID? What are its
-  uniqueness scope, retention, visibility delay, negative-result finality
-  and duplicate-request guarantees?
-- **Complete reconciliation.** Which authenticated records supply stable
-  fill identities, corrections, pagination or gap recovery, terminal filled
-  and canceled totals, final fees and settlement credits? Which evidence
-  establishes completeness through the report cutoff after a disconnect?
+**Polymarket US retail**
+
+- Which retail market and instrument IDs, dated native buy mappings,
+  reviewed joint payoff table, rule versions and amendment notices establish
+  qualification and continuing validity?
+- Which dated retail evidence establishes tradability, limit and fill-policy
+  semantics, depth and timestamps, price and quantity increments, the
+  account's effective fee tier, partial-fill rounding and final charges?
+- Which authenticated retail records establish effective order and cancel
+  permissions, available account interfaces, and current cash, orders and
+  positions? Retail test access remains unverified.
+- Does US retail accept a unique client ID and support authoritative lookup
+  without a venue order ID? What are its uniqueness scope, retention,
+  visibility delay, negative-result finality and duplicate-request guarantees?
+- Which retail records supply stable fill identities, corrections, pagination
+  or gap recovery and completeness through cutoff after a disconnect? What
+  terminal evidence supplies canceled totals absent from the success body,
+  and which final fee, hold, debit and settlement credit records prove that
+  unused reserved funds or settled cash are spendable?
+
+**Kalshi, separately for demo and production**
+
+- Which two binary tickers, native YES or NO buy mappings, price conventions,
+  reviewed joint payoff table, rule versions and amendments qualify in the
+  selected environment, including determination and finalization rules?
+- Which dated specification establishes valid price and quantity increments,
+  depth and fill policies? Which effective fee schedule and series or event
+  overrides, per-order rounding and member balance precision apply to this
+  account and these orders?
+- Which environment-specific authenticated records establish effective order
+  and cancel permissions and current cash, orders and positions? Signed book
+  access is not evidence of trading permission.
+- Can a persisted `client_order_id` uniquely resolve an ambiguous send
+  without a venue order ID? What guarantees cover uniqueness scope, lookup
+  of terminal orders, retention, visibility delay, authoritative negatives
+  and duplicate requests in that environment?
+- Which records prove complete fills and corrections through cutoff after a
+  disconnect, including stable IDs, pagination or gap recovery, and reconcile
+  placement counts and `reduced_by` with terminal totals? Which final fee,
+  hold, debit and available-balance records permit releasing reserved funds?
+  What evidence proves a finalized settlement credit is spendable?
+
+**Shared policy and reservation decisions**
+
+- Who may issue or revoke the versioned policy and kill switch? What quote
+  age, skew, edge thresholds, loss bounds and limits will policy own? How
+  fresh must account evidence be at dispatch, and which other account
+  writers can spend the same cash or change exposure?
+- Which authority serializes cash and exposure holds across attempts and
+  restarts, and how do local reservations reconcile to venue holds and
+  posted debits without counting the same amount twice?
 
 Return unresolved venue questions to the planner for scoped reviewed
 evidence. Independent review of this two-document draft may assess these
@@ -3499,6 +3595,8 @@ The Milestone 7 standalone offline risk gateway is independently accepted at
 permanent regression boundary, and its implementation allowance is retired.
 Local verification of `66467214abd74bfb0bd73ff8da35845119e84060` completed
 Milestone 7 at its offline scope. The user approved Milestone 8 governance
-drafting for independent review. Implementation and any operational trial
-each require separate explicit authorization. Real capital authorized is $0.
-Milestone 9 remains inactive.
+drafting for independent review, with one venue-local contract covering
+Polymarket US retail and Kalshi independently. Implementation, account
+access, operational trials and live capital limits each require applicable
+explicit authorization. Real capital authorized is $0. Milestone 9 remains
+inactive.

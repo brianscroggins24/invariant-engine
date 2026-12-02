@@ -1,10 +1,16 @@
 # Agent instructions
 
-`PLAN.md` governs this repository. Milestones 1–7 and Capture v2 are accepted and closed at their recorded scopes. Current authority covers only the Milestone 8 governance draft in `AGENTS.md` and `PLAN.md` for independent review. Implementation and any operational trial each require separate explicit authorization. Real capital authorized is $0. Milestone 9 remains inactive.
+`PLAN.md` governs this repository. Milestones 1–7 and Capture v2 are accepted and closed at their recorded scopes. Current authority covers only the Milestone 8 governance draft in `AGENTS.md` and `PLAN.md` for independent review. Implementation, account access, operational trials and live capital limits each require applicable explicit authorization. Real capital authorized is $0. Milestone 9 remains inactive.
 
 - Milestone 5 — Bounded live read-only capture batch was independently reviewed and accepted at implementation commit `e6cfd01d9eb9e3143d3fa23c4e739c8dcecacbfa`, parent `a0776a1b99f334aa953a361da2100ca75c93b9f1`, tree `1b76b0c06bf6af5c8aae07358240ead1a844803c`, with 18-file content-manifest SHA-256 `612c14ec018eed00323fb45003a30ae17578f3c2eff7b6daac0edf35ed0610ef`.
 - Milestone 3 — Historical opportunity economics was independently reviewed and accepted on 2026-08-16 at implementation commit `ecab60460ca0139beea4e289d0511af3e80aa1a9`.
 - Milestone 4 — Strategy validation was independently reviewed and accepted on 2026-08-29 at implementation commit `3a4377355b6715d588fb0736e9da3c6d7cd42391`.
+
+## Milestone 8 — Venue-local execution governance draft only
+
+- The user approved including Kalshi alongside Polymarket US retail under the single proposed execution contract in `PLAN.md`. Apply the strategy independently on either venue. Buy equal quantities of two separately quoted outcomes in distinct binary markets on the same venue, in the same environment and through the same account, only when a reviewed certificate proves exactly one outcome pays $1 per matched unit in every admitted settlement state. No real pair has been selected on either venue. Kalshi demo and production are separate environments.
+- Bind certificate, quotes, fees, account state, risk decision, reservation, order authority and reconciliation evidence to the exact venue and environment and, where applicable, account. Reject mixed-venue or mixed-environment attempts before reserving funds or sending an order. Do not pool funds or borrow permissions across those boundaries. Preserve native order and reconciliation semantics, independent risk checks, and the shared sequencing, restart, duplicate-submission and competing-reservation requirements in `PLAN.md`.
+- Use only the planner-supplied reviewed evidence for this amendment. Do not access the research repository, credentials, `.env`, private keys or venue services. The draft changes no accepted implementation or capture contract and grants no operational authority.
 
 ## Milestone 7 — Accepted and closed offline risk gateway
 
